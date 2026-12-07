@@ -25,7 +25,7 @@ function App() {
   
   return (
     <div>
-      <h1> Livraria XYZ</h1>
+      <h1>Livraria XYZ</h1>
       <p>🛒 Carrinho: {quantidadeCarrinho} itens</p>
       <p>📚 Total de livros no catálogo: {livros.length}</p>
       
@@ -33,8 +33,14 @@ function App() {
         Simular Adição de Livro (+1)
       </button>
 
-      <CardLivro titulo="As Aventuras de Sally" autor="A. Writer" preco={39.90} />
-      <CardLivro titulo="A Cozinha do Dave" autor="D. Chef" preco={29.50} />
+      {livros.map((livro) =>(
+        <CardLivro
+           key={livro.id}
+           titulo={livro.titulo}
+           autor={livro.autor}
+           preco={livro.preco}
+           />
+      ))}
     </div>
   );
 }
